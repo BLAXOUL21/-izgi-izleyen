@@ -3,190 +3,180 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Çizgi İzleyen Robot Sunumu - Rüzgar Yakar</title>
+    <title>Neon Otonom Sunum - Rüzgar Yakar</title>
     <style>
-        /* Tasarım Ayarları */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #1a1a2e; /* Koyu modern arka plan */
-            color: #ffffff;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
+        :root {
+            --neon-mavi: #00f3ff;
+            --neon-pembe: #ff00de;
+            --neon-yesil: #00ff41;
+            --bg: #050505;
         }
 
-        .slide-container {
-            width: 80%;
-            max-width: 1000px;
-            background-color: #16213e;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border: 1px solid #0f3460;
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Orbitron', 'Segoe UI', sans-serif;
+            overflow: hidden;
         }
 
-        header {
-            text-align: center;
-            border-bottom: 2px solid #e94560;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
+        .slideshow { width: 100%; height: 100vh; position: relative; }
+
+        .slide {
+            display: none; height: 100%; width: 100%;
+            flex-direction: column; justify-content: center;
+            align-items: center; text-align: center;
+            padding: 40px; box-sizing: border-box;
         }
 
-        h1 {
-            color: #e94560;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin: 0;
+        .active { display: flex !important; }
+
+        .neon-mavi {
+            color: var(--neon-mavi);
+            text-shadow: 0 0 5px var(--neon-mavi), 0 0 10px var(--neon-mavi), 0 0 20px var(--neon-mavi);
+            font-size: 4.5rem; text-transform: uppercase;
         }
 
-        .author {
-            font-size: 1.2rem;
-            color: #00d2ff;
-            margin-top: 10px;
+        .neon-pembe {
+            color: var(--neon-pembe);
+            text-shadow: 0 0 5px var(--neon-pembe), 0 0 15px var(--neon-pembe);
+            font-size: 3rem;
         }
 
-        .section-title {
-            color: #00d2ff;
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
+        .neon-yesil {
+            color: var(--neon-yesil);
+            text-shadow: 0 0 5px var(--neon-yesil), 0 0 10px var(--neon-yesil);
+            font-size: 2rem;
+            border: 2px solid var(--neon-yesil);
+            padding: 15px 30px; border-radius: 50px;
+            box-shadow: 0 0 15px var(--neon-yesil);
+            margin-top: 20px;
         }
 
-        .section-title::before {
-            content: "▹";
-            margin-right: 10px;
-            color: #e94560;
+        .liste {
+            text-align: left; font-size: 1.8rem; list-style: none; padding: 0;
+            color: #fff;
+        }
+        .liste li {
+            margin: 20px 0; border-left: 5px solid var(--neon-mavi);
+            padding-left: 20px;
         }
 
-        .content-box {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 25px;
+        .progress-container {
+            position: absolute; bottom: 0; left: 0;
+            width: 100%; height: 10px; background: #111;
+        }
+        .progress-bar {
+            height: 100%; background: var(--neon-mavi); width: 0%;
+            box-shadow: 0 0 15px var(--neon-mavi);
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-
-        th, td {
-            text-align: left;
-            padding: 12px;
-            border-bottom: 1px solid #0f3460;
-        }
-
-        th {
-            color: #e94560;
-            font-weight: bold;
-        }
-
-        .code-block {
-            background: #000;
-            color: #00ff00;
-            padding: 15px;
-            border-radius: 5px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        .highlight {
-            color: #e94560;
-            font-weight: bold;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 30px;
-            font-size: 0.9rem;
-            opacity: 0.7;
-        }
-
-        /* Animasyon */
-        .fade-in {
-            animation: fadeIn 1.5s ease-in;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .signature {
+            position: absolute; top: 20px; right: 30px;
+            color: var(--neon-mavi); font-weight: bold;
         }
     </style>
 </head>
 <body>
 
-<div class="slide-container fade-in">
-    <header>
-        <h1></h1> ÇİZGİ İZLEYEN ROBOT</h1>
-        <div class="author">Geliştirici: Rüzgar Yakar</div>
-    </header>
+<div class="slideshow">
+    <div class="signature">GELİŞTİRİCİ: RÜZGAR YAKAR</div>
 
-    <div class="section-title">Teknik Donanım Mimarisi</div>
-    <div class="content-box">
-        <table>
-            <tr>
-                <th>Parça</th>
-                <th>Model</th>
-                <th>Fonksiyon</th>
-            </tr>
-            <tr>
-                <td>Beyin</td>
-                <td>Arduino Uno</td>
-                <td>Algoritma ve Veri İşleme</td>
-            </tr>
-            <tr>
-                <td>Gözler</td>
-                <td>3'lü IR Sensör</td>
-                <td>Zemin Renk Algılama</td>
-            </tr>
-            <tr>
-                <td>Sürücü</td>
-                <td>L298N Kartı</td>
-                <td>Güç ve Hız Kontrolü</td>
-            </tr>
-            <tr>
-                <td>Motorlar</td>
-                <td>250 RPM DC</td>
-                <td>Hızlı ve Dengeli Hareket</td>
-            </tr>
-            <tr>
-                <td>Enerji</td>
-                <td>Li-Po Pil</td>
-                <td>Yüksek Performans Beslemesi</td>
-            </tr>
-        </table>
+    <!-- SLAYTLAR -->
+    <div class="slide active">
+        <h1 class="neon-mavi">ÇİZGİ İZLEYEN ARABA</h1>
+        <p style="font-size: 1.5rem; opacity: 0.8;">Otonom Sürüş Teknolojisi</p>
+        <div class="neon-yesil">🤖 KUMANDA YOK, AKIL VAR!</div>
     </div>
 
-    <div class="section-title">Çalışma Algoritması</div>
-    <div class="content-box">
-        <p>Sensörlerden gelen dijital veriler, <span class="highlight">PWM (Sinyal Genişlik Modülasyonu)</span> aracılığıyla motor hızlarına dönüştürülür:</p>
-        <div class="code-block">
-            // Mantıksal Akış Şeması <br>
-            - Orta Sensör Siyah -> Her iki motor ileri (Tam Güç) <br>
-            - Sağ Sensör Siyah -> Sağ motoru yavaşlat, Sol motoru hızlandır (Sağa Dönüş) <br>
-            - Sol Sensör Siyah -> Sol motoru yavaşlat, Sağ motoru hızlandır (Sola Dönüş)
-        </div>
+    <div class="slide">
+        <h2 class="neon-pembe">OTONOM NEDİR?</h2>
+        <p style="font-size: 2.2rem; max-width: 850px; line-height: 1.4;">
+            "Robotun, tıpkı bizler gibi kumandaya ihtiyaç duymadan ne yapacağına <strong>kendi beyniyle</strong> karar vermesidir."
+        </p>
+        <div class="neon-yesil">🚀 Kendi Kendini Yöneten Sistem!</div>
     </div>
 
-    <div class="section-title">Neden Bu Kurulum?</div>
-    <div class="content-box">
-        <ul>
-            <li><span class="highlight">250 RPM:</span> Standart motorlara göre daha seri manevra kabiliyeti.</li>
-            <li><span class="highlight">Li-Po Gücü:</span> Motorların tork kaybını engeller, stabil çalışma sağlar.</li>
-            <li><span class="highlight">Modülerlik:</span> Arduino tabanlı olduğu için yeni sensörler eklemeye uygundur.</li>
+    <div class="slide">
+        <h2 class="neon-mavi">NASIL ÇALIŞIR?</h2>
+        <ul class="liste">
+            <li><strong style="color: var(--neon-yesil);">GÖR:</strong> Sensörler yolu tarar.</li>
+            <li><strong style="color: var(--neon-yesil);">DÜŞÜN:</strong> Arduino karar verir.</li>
+            <li><strong style="color: var(--neon-yesil);">YAP:</strong> Motorlar harekete geçer.</li>
         </ul>
     </div>
 
-    <footer>
-        "Bu projenin tüm yazılım ve donanım süreçleri <strong>Rüzgar Yakar</strong> tarafından gerçekleştirilmiştir."
-    </footer>
+    <div class="slide">
+        <h2 class="neon-pembe">TEKNİK GÜÇ</h2>
+        <ul class="liste">
+            <li><strong>Arduino Uno:</strong> Merkezi İşlemci.</li>
+            <li><strong>L298N:</strong> Hız ve Yön Sürücüsü[cite: 1].</li>
+            <li><strong>250 RPM & 7.4V Li-Po:</strong> Yüksek Hız ve Enerji[cite: 1].</li>
+        </ul>
+    </div>
+
+    <div class="slide">
+        <h1 class="neon-mavi">TEŞEKKÜRLER</h1>
+        <p style="font-size: 1.8rem;">Tasarım ve Kodlama tamamen <strong>Rüzgar Yakar</strong> tarafından yapılmıştır[cite: 1].</p>
+        <div class="neon-yesil">✨ SORULARINIZ VAR MI?</div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="pbar"></div>
+    </div>
 </div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+    const pbar = document.getElementById("pbar");
+    const duration = 15000;
+    let timer;
+
+    function showSlide(index) {
+        slides.forEach(s => s.classList.remove("active"));
+        
+        // Slayt indisini döngüye sok (başa veya sona sar)
+        if (index >= slides.length) currentSlide = 0;
+        else if (index < 0) currentSlide = slides.length - 1;
+        else currentSlide = index;
+
+        slides[currentSlide].classList.add("active");
+
+        // Zaman çubuğunu ve zamanlayıcıyı sıfırla
+        resetTimer();
+    }
+
+    function resetTimer() {
+        clearInterval(timer);
+        
+        // Çubuğu sıfırla
+        pbar.style.transition = "none";
+        pbar.style.width = "0%";
+        
+        // Yeniden başlat
+        setTimeout(() => {
+            pbar.style.transition = `width ${duration}ms linear`;
+            pbar.style.width = "100%";
+        }, 50);
+
+        timer = setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, duration);
+    }
+
+    // Klavye Kontrolü (Sağ ve Sol Ok)
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+            showSlide(currentSlide + 1);
+        } else if (e.key === "ArrowLeft") {
+            showSlide(currentSlide - 1);
+        }
+    });
+
+    // İlk başlatma
+    resetTimer();
+</script>
 
 </body>
 </html>
